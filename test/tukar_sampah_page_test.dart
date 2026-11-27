@@ -51,6 +51,9 @@ void main() {
     await tester.tap(tambahBtn);
     await tester.pumpAndSettle();
     expect(controller.selectedCount, 4);
+    // Verify UI actually updated visually from "Tambah" to stepper "1 kg"
+    expect(find.text('Tambah'), findsNothing);
+    expect(find.text('1 kg'), findsOneWidget);
 
     // Scroll back to top
     await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 200));
@@ -85,12 +88,20 @@ void main() {
     await tester.enterText(find.byType(TextField), '');
     await tester.pumpAndSettle();
 
-    // 8. Test Stepper Subtract on PET
+    // 8. Test Stepper Subtract & Add visually on PET (3 kg -> 2 kg -> 3 kg)
+    expect(find.text('3 kg'), findsOneWidget);
     final minusIcon = find.byIcon(Icons.remove_rounded);
     expect(minusIcon, findsWidgets);
     await tester.tap(minusIcon.first);
     await tester.pumpAndSettle();
     expect(controller.getQuantity('pet_bening'), 2.0);
+    expect(find.text('2 kg'), findsOneWidget);
+
+    final plusIcon = find.byIcon(Icons.add_rounded);
+    await tester.tap(plusIcon.first);
+    await tester.pumpAndSettle();
+    expect(controller.getQuantity('pet_bening'), 3.0);
+    expect(find.text('3 kg'), findsOneWidget);
 
     // 9. Test CTA Button navigation to TiketPickupPage
     await tester.tap(find.text('Lanjutkan Pilihan Pickup'));
