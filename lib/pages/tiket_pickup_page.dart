@@ -9,6 +9,7 @@ import 'package:recycle_skill/components/tiket_pickup/stepper_progress_header.da
 import 'package:recycle_skill/components/tiket_pickup/stylized_map_preview_card.dart';
 import 'package:recycle_skill/components/tiket_pickup/village_filter_chips.dart';
 import 'package:recycle_skill/controllers/tiket_pickup_ctr.dart';
+import 'package:recycle_skill/routes.dart';
 
 class TiketPickupPage extends StatelessWidget {
   const TiketPickupPage({super.key});
@@ -185,6 +186,7 @@ class TiketPickupPage extends StatelessWidget {
             // List of Pickup Point Cards
             Obx(() {
               final points = controller.filteredPoints;
+              final activePointId = controller.selectedPointId.value;
               if (points.isEmpty) {
                 return Container(
                   width: double.infinity,
@@ -209,7 +211,7 @@ class TiketPickupPage extends StatelessWidget {
                 separatorBuilder: (context, index) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final point = points[index];
-                  final isSelected = point.id == controller.selectedPointId.value;
+                  final isSelected = point.id == activePointId;
 
                   return PickupPointCard(
                     point: point,
@@ -244,20 +246,7 @@ class TiketPickupPage extends StatelessWidget {
               '${controller.selectedDate.dayName}, ${controller.selectedDate.dateText} (${controller.selectedTime.timeRange.replaceAll(' WIB', '')})',
           districtTag: 'Gebog',
           onContinueConfirmation: () {
-            Get.snackbar(
-              'Konfirmasi Penukaran',
-              'Melanjutkan ke konfirmasi: ${controller.selectedPoint.shortName} pada ${controller.selectedDate.dateText}',
-              snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: const Color(0xFF006948),
-              colorText: Colors.white,
-              icon: const Icon(
-                Icons.check_circle_outline_rounded,
-                color: Colors.white,
-              ),
-              margin: const EdgeInsets.all(16),
-              borderRadius: 12,
-              duration: const Duration(seconds: 3),
-            );
+            Get.toNamed(Routes.konfirmasi_penukaran);
           },
         ),
       ),

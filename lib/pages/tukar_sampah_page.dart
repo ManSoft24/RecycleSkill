@@ -11,11 +11,16 @@ import 'package:recycle_skill/controllers/tukar_sampah_ctr.dart';
 import 'package:recycle_skill/routes.dart';
 
 class TukarSampahPage extends StatelessWidget {
-  const TukarSampahPage({super.key});
+  final bool isEmbedded;
+
+  const TukarSampahPage({super.key, this.isEmbedded = false});
 
   @override
   Widget build(BuildContext context) {
-    final TukarSampahController controller = Get.put(TukarSampahController());
+    final TukarSampahController controller =
+        Get.isRegistered<TukarSampahController>()
+            ? Get.find<TukarSampahController>()
+            : Get.put(TukarSampahController());
     final TextEditingController searchController = TextEditingController();
 
     return Scaffold(
@@ -23,7 +28,7 @@ class TukarSampahPage extends StatelessWidget {
       backgroundColor: const Color(0xFFFAF8FF),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, isEmbedded ? 28 : 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -59,6 +64,9 @@ class TukarSampahPage extends StatelessWidget {
             const SizedBox(height: 16),
             Obx(() {
               final items = controller.filteredItems;
+              final quantities = Map<String, double>.from(
+                controller.selectedQuantities,
+              );
               if (items.isEmpty) {
                 return Container(
                   width: double.infinity,
@@ -94,7 +102,7 @@ class TukarSampahPage extends StatelessWidget {
                     const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final item = items[index];
-                  final qty = controller.getQuantity(item.id);
+                  final qty = quantities[item.id] ?? 0.0;
 
                   return WasteItemCard(
                     item: item,
@@ -108,15 +116,18 @@ class TukarSampahPage extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Obx(
-        () => WasteSummaryBottomBar(
-          selectedCount: controller.selectedCount,
-          totalWeight: controller.totalWeight,
-          estimatedSaldo: controller.estimatedSaldo,
-          ecoPoints: controller.ecoPoints,
-          onContinuePickup: () {
-            Get.toNamed(Routes.tiket_pickup);
-          },
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(bottom: isEmbedded ? 96 : 0),
+        child: Obx(
+          () => WasteSummaryBottomBar(
+            selectedCount: controller.selectedCount,
+            totalWeight: controller.totalWeight,
+            estimatedSaldo: controller.estimatedSaldo,
+            ecoPoints: controller.ecoPoints,
+            onContinuePickup: () {
+              Get.toNamed(Routes.tiket_pickup);
+            },
+          ),
         ),
       ),
     );
