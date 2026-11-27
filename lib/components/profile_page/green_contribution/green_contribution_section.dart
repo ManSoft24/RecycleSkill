@@ -31,15 +31,20 @@ class GreenContributionSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Text(
-              'Kontribusi Hijau Saya',
-              style: TextStyle(
-                fontFamily: 'Jakarta',
-                color: Color(0xFF111827),
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
+            const Expanded(
+              child: Text(
+                'Kontribusi Hijau Saya',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Jakarta',
+                  color: Color(0xFF111827),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
               decoration: BoxDecoration(

@@ -34,16 +34,20 @@ class EcoActionButtons extends StatelessWidget {
                 children: [
                   Icon(
                     Linecons.money,
-                    size: 17,
+                    size: 16,
                     color: Color(0xFF006C4C),
                   ),
-                  SizedBox(width: 6),
-                  Text(
-                    'Tarik Tunai',
-                    style: TextStyle(
-                      fontFamily: 'Jakarta',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                  SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      'Tarik Tunai',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Jakarta',
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
@@ -72,16 +76,20 @@ class EcoActionButtons extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.card_giftcard_rounded,
-                    size: 17,
+                    size: 16,
                     color: Color(0xFF064E3B),
                   ),
-                  SizedBox(width: 6),
-                  Text(
-                    'Tukar Hadiah',
-                    style: TextStyle(
-                      fontFamily: 'Jakarta',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                  SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      'Tukar Hadiah',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Jakarta',
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
