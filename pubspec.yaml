@@ -78,6 +78,18 @@ flutter:
     - image/sampah_jelantah.png
     - image/map_gebog_bg.png
     - image/map_gebog_roads.png
+    - image/kurir_budi.png
+    - image/peta_kudus_bg.png
+    - image/kantor_recycleskill.png
+    - image/kursus_kriya.png
+    - image/kursus_kompos.png
+    - image/instruktur_siti.png
+    - image/modul_pot_pet.png
+    - image/modul_zero_waste.png
+    - image/produk_kompos.png
+    - image/produk_totebag.png
+    - image/produk_coaster.png
+    - image/produk_bambu.png
 
 
   # To add assets to your application, add an assets section, like this:
