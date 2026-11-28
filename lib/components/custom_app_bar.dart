@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:recycle_skill/components/app_interactive_sheets.dart';
+import 'package:recycle_skill/controllers/wallet_ctr.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onNotificationTap;
@@ -17,8 +20,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-   
     final double statusBarHeight = MediaQuery.of(context).padding.top;
+    final wallet = getOrPutWalletController();
 
     return Container(
       height: _toolbarHeight + statusBarHeight,
@@ -68,34 +71,56 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
-                      onTap: onNotificationTap,
+                      onTap: onNotificationTap ??
+                          () => showAppNotificationsSheet(context),
                       behavior: HitTestBehavior.opaque,
-                      child: const SizedBox(
-                        width: 36,
-                        height: 36,
-                        child: Center(
-                          child: Icon(
-                            Icons.notifications_none_rounded,
-                            color: Colors.white,
-                            size: 26,
-                          ),
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            const Icon(
+                              Icons.notifications_none_rounded,
+                              color: Colors.white,
+                              size: 26,
+                            ),
+                            Obx(() {
+                              if (wallet.unreadNotificationCount == 0) {
+                                return const SizedBox.shrink();
+                              }
+                              return Positioned(
+                                right: 7,
+                                top: 7,
+                                child: Container(
+                                  width: 9,
+                                  height: 9,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFEF4444),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Colors.white,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                          ],
                         ),
                       ),
                     ),
-
-                    const SizedBox(width: 12),
-
+                    const SizedBox(width: 8),
                     GestureDetector(
-                      onTap: onMessageTap,
+                      onTap: onMessageTap ?? () => showCourierChatSheet(context),
                       behavior: HitTestBehavior.opaque,
                       child: const SizedBox(
-                        width: 36,
-                        height: 36,
+                        width: 40,
+                        height: 40,
                         child: Center(
                           child: Icon(
                             Icons.chat_bubble_outline_rounded,

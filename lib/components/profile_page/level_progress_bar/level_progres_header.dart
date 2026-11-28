@@ -18,29 +18,35 @@ class LevelProgressHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.workspace_premium_outlined, 
-              color: Color(0xFF006C4C),
-              size: 22,
-            ),
-            const SizedBox(width: 8.0),
-            Text(
-
-              '$currentLevel',
-              style: const TextStyle(
-                color: Color(0xFF006C4C), 
-                fontWeight: FontWeight.w700,
-                fontSize: 14,
+        Expanded(
+          child: Row(
+            children: [
+              const Icon(
+                Icons.workspace_premium_outlined,
+                color: Color(0xFF006C4C),
+                size: 22,
               ),
-            ),
-          ],
+              const SizedBox(width: 8.0),
+              Flexible(
+                child: Text(
+                  currentLevel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFF006C4C),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(width: 8),
         Text(
           '$percentage% menuju Tk. $nextLevel',
           style: const TextStyle(
-            color: Color(0xFF555555), 
+            color: Color(0xFF555555),
             fontWeight: FontWeight.w500,
             fontSize: 12.0,
           ),

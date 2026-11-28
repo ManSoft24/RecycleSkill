@@ -1,39 +1,35 @@
 import 'package:flutter/cupertino.dart';
-import 'package:recycle_skill/routes.dart';
 import 'package:get/get.dart';
+import 'package:recycle_skill/controllers/wallet_ctr.dart';
+import 'package:recycle_skill/routes.dart';
 
 class ProfileCtr extends GetxController {
-  RxInt currentLevel = 1.obs;
-  RxInt currentPoints = 0.obs;
-  RxInt maxPoints = 100.obs;
+  final WalletController wallet = getOrPutWalletController();
 
-  RxInt balance = 350000.obs;
-  RxInt ecoPoints = 650.obs;
-  RxInt weeklyEcoPoints = 35.obs;
+  RxInt currentLevel = 2.obs;
+  RxInt currentPoints = 425.obs;
+  RxInt maxPoints = 500.obs;
 
-  // Kontribusi Hijau
-  RxDouble collectedWasteKg = 32.5.obs;
-  RxInt savedTrees = 3.obs;
+  RxInt get balance => wallet.balance;
+  RxInt get ecoPoints => wallet.ecoPoints;
+  RxInt get weeklyEcoPoints => wallet.weeklyEcoPoints;
+  RxDouble get collectedWasteKg => wallet.collectedWasteKg;
+  RxInt get savedTrees => wallet.savedTrees;
 
   int get nextLevel => currentLevel.value + 1;
-  String get currentLevelText => 'Echo Hero Tingkat ${currentLevel.value}';
+  String get currentLevelText => 'Eco Hero Tingkat ${currentLevel.value}';
 
-  double get co2Reduction => ecoPoints.value / 25.0;
+  double get co2Reduction =>
+      double.parse((ecoPoints.value / 24.3).toStringAsFixed(1));
 
-  String get formattedBalance {
-    final s = balance.value.toString();
-    final reg = RegExp(r'\B(?=(\d{3})+(?!\d))');
-    return 'Rp ${s.replaceAll(reg, '.')}';
-  }
+  String get formattedBalance => wallet.formatRupiah(balance.value);
 
-  //Level
-  void addPoints(int points) {
+  void addPoints({required int points}) {
     currentPoints.value += points;
-
     if (currentPoints.value >= maxPoints.value) {
       levelUp();
     }
-  }
+  } 
 
   void levelUp() {
     currentPoints.value -= maxPoints.value;
@@ -48,7 +44,6 @@ class ProfileCtr extends GetxController {
     );
   }
 
-  //Saldo
   void onMutasiTap() {
     Get.toNamed(Routes.mutasi);
   }
@@ -60,4 +55,10 @@ class ProfileCtr extends GetxController {
   void onRedeemTap() {
     Get.toNamed(Routes.tukar_hadiah);
   }
+}
+
+ProfileCtr getOrPutLevelController() {
+  return Get.isRegistered<ProfileCtr>()
+      ? Get.find<ProfileCtr>()
+      : Get.put(ProfileCtr(), permanent: true);
 }

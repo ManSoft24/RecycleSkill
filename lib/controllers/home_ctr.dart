@@ -110,18 +110,18 @@ class HomeController extends GetxController {
   // Marketplace Products
   final RxList<MarketplaceProduct> marketplaceProducts = <MarketplaceProduct>[
     const MarketplaceProduct(
-      title: 'Tumbler Stainless 500ml',
-      price: 'Rp 45.000',
+      title: 'Eco Tote Bag Serat Plastik',
+      price: 'Rp 38.000',
       rating: 4.9,
       seller: 'Kriya Gondosari',
-      imagePath: 'image/dummy_placeholder.png',
+      imagePath: 'image/produk_totebag.png',
     ),
     const MarketplaceProduct(
-      title: 'Komposter Bag 20L',
+      title: 'Pupuk Kompos Super 2.5 kg',
       price: 'Rp 25.000',
       rating: 4.8,
-      seller: 'Tani Makmur',
-      imagePath: 'image/dummy_placeholder.png',
+      seller: 'Bank Sampah Mandiri',
+      imagePath: 'image/produk_kompos.png',
     ),
   ].obs;
 }

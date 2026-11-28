@@ -11,6 +11,7 @@ import 'package:recycle_skill/components/home_page/quick_action_grid.dart';
 import 'package:recycle_skill/components/home_page/section_header.dart';
 import 'package:recycle_skill/components/home_page/waste_price_grid.dart';
 import 'package:recycle_skill/controllers/home_ctr.dart';
+import 'package:recycle_skill/routes.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
@@ -28,31 +29,62 @@ class HomePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const LocationHeader(),
+            GestureDetector(
+              onTap: () => Get.toNamed(Routes.peta),
+              child: const LocationHeader(),
+            ),
             const SizedBox(height: 16),
             HeroBanner(banners: controller.heroBanners),
             const SizedBox(height: 20),
-            QuickActionGrid(items: controller.quickActions),
+            QuickActionGrid(
+              items: controller.quickActions,
+              onItemTap: (item) {
+                if (item.label == 'Tukar Sampah') {
+                  Get.toNamed(Routes.tukar_sampah);
+                } else if (item.label == 'Pickup Point') {
+                  Get.toNamed(Routes.tiket_pickup);
+                } else if (item.label == 'Marketplace') {
+                  Get.toNamed(Routes.tukar_hadiah);
+                } else if (item.label == 'Aktivitas') {
+                  Get.toNamed(Routes.riwayat_transaksi);
+                }
+              },
+            ),
             const SizedBox(height: 22),
-            const PromoActionCard(),
+            PromoActionCard(
+              onButtonTap: () => Get.toNamed(Routes.tukar_sampah),
+            ),
             const SizedBox(height: 24),
-            const NextPickupCard(),
+            NextPickupCard(
+              onCtaTap: () => Get.toNamed(Routes.tiket_penyerahan),
+            ),
             const SizedBox(height: 24),
-            WastePriceGrid(items: controller.wastePrices),
+            WastePriceGrid(
+              items: controller.wastePrices,
+              onItemTap: (_) => Get.toNamed(Routes.tukar_sampah),
+            ),
             const SizedBox(height: 24),
-            const SectionHeader(
+            SectionHeader(
               title: 'Belanja Pakai Saldo Sampah',
               actionLabel: 'Lihat Semua',
+              onActionTap: () => Get.toNamed(Routes.tukar_hadiah),
             ),
             const SizedBox(height: 12),
-            MarketplaceCatalog(products: controller.marketplaceProducts),
+            MarketplaceCatalog(
+              products: controller.marketplaceProducts,
+              onProductTap: (_) => Get.toNamed(Routes.tukar_hadiah),
+            ),
             const SizedBox(height: 24),
-            const SectionHeader(
+            SectionHeader(
               title: 'Tips Daur Ulang',
               actionLabel: 'Edukasi Warga',
+              onActionTap: () => Get.toNamed(Routes.kursus),
             ),
             const SizedBox(height: 12),
-            const ArticleTipCard(),
+            ArticleTipCard(
+              imagePath: 'image/kursus_kriya.png',
+              onTap: () => Get.toNamed(Routes.kursus),
+            ),
             const SizedBox(height: 24),
           ],
         ),

@@ -29,21 +29,14 @@ class ProfilePages extends StatelessWidget {
             //bisa ntr nambah point
             Obx(
               () => LevelProgressCard(
-                currentLevel: controller.currentLevelText.toString(),
+                currentLevel: controller.currentLevelText,
                 nextLevel: controller.nextLevel,
                 currentPoints: controller.currentPoints.value,
                 maxPoints: controller.maxPoints.value,
               ),
             ),
 
-            ElevatedButton(
-              onPressed: () {
-                controller.addPoints(10);
-              },
-              child: const Text(' Test Add 10 Points'),
-            ),
-
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Obx(
               () => EcoBalanceCard(
                 balance: controller.formattedBalance,

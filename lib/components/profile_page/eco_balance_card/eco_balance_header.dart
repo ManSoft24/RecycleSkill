@@ -16,32 +16,39 @@ class EcoBalanceHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Row(
-          children: [
-            Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 17,
-              color: Color.fromARGB(255, 255, 255, 255),
-            ),
-            const SizedBox(width: 5,),
-            Text(
-              title,
-              style: const TextStyle(
-                fontFamily: 'Jakarta',
-                color: Color(0xFFE2F3ED),
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
+        Expanded(
+          child: Row(
+            children: [
+              const Icon(
+                Icons.account_balance_wallet_outlined,
+                size: 17,
+                color: Color.fromARGB(255, 255, 255, 255),
               ),
-            ),
-          ],
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: 'Jakarta',
+                    color: Color(0xFFE2F3ED),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(width: 8),
         Container(
           alignment: Alignment.center,
-          width: 90,
-          height: 25,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          height: 26,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            color: Color.fromARGB(38, 255, 255, 255)
+            color: const Color.fromARGB(38, 255, 255, 255),
           ),
           child: GestureDetector(
             onTap: onMutasiTap,
@@ -52,7 +59,7 @@ class EcoBalanceHeader extends StatelessWidget {
                 Icon(
                   Icons.history,
                   color: Colors.white,
-                  size: 18,
+                  size: 16,
                 ),
                 SizedBox(width: 4),
                 Text(
@@ -60,7 +67,7 @@ class EcoBalanceHeader extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Jakarta',
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

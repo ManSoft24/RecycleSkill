@@ -17,20 +17,25 @@ class LevelProgressFooter extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          '$currentPoints / $maxPoints Poin Level',
-          style: const TextStyle(
-            color: Color(0xFF555555),
-            fontWeight: FontWeight.w500,
-            fontSize: 14.0,
+        Expanded(
+          child: Text(
+            '$currentPoints / $maxPoints Poin Level',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Color(0xFF555555),
+              fontWeight: FontWeight.w500,
+              fontSize: 13.0,
+            ),
           ),
         ),
+        const SizedBox(width: 8),
         Text(
           'Tersisa $remainingPoints Poin lagi',
           style: const TextStyle(
             color: Color(0xFF006C4C),
             fontWeight: FontWeight.w700,
-            fontSize: 14.0,
+            fontSize: 13.0,
           ),
         ),
       ],
