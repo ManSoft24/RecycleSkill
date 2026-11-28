@@ -4,6 +4,7 @@ import 'package:recycle_skill/components/custom_app_bar.dart';
 import 'package:recycle_skill/components/konfirmasi_timbangan/digital_signature_card.dart';
 import 'package:recycle_skill/components/konfirmasi_timbangan/real_weighing_comparison_section.dart';
 import 'package:recycle_skill/components/konfirmasi_timbangan/weighing_header_and_courier.dart';
+import 'package:recycle_skill/controllers/profile_ctr.dart';
 import 'package:recycle_skill/controllers/transaksi_sampah_ctr.dart';
 import 'package:recycle_skill/controllers/wallet_ctr.dart';
 import 'package:recycle_skill/routes.dart';
@@ -15,8 +16,8 @@ class KonfirmasiTimbanganPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final TransaksiSampahController controller =
         Get.isRegistered<TransaksiSampahController>()
-            ? Get.find<TransaksiSampahController>()
-            : Get.put(TransaksiSampahController());
+        ? Get.find<TransaksiSampahController>()
+        : Get.put(TransaksiSampahController());
 
     return Scaffold(
       appBar: const CustomAppBar(),
@@ -93,6 +94,9 @@ class KonfirmasiTimbanganPage extends StatelessWidget {
               weightKg: controller.totalActualKg,
               pointName: controller.pickupPointShortName,
             );
+            double points = controller.totalActualKg * 10;
+            final level = getOrPutLevelController();
+            level.addPoints(points: points.toInt());
             Get.toNamed(Routes.transaksi_sukses);
           },
           onDispute: () {

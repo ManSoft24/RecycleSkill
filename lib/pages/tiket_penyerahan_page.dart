@@ -18,7 +18,7 @@ class TiketPenyerahanPage extends StatelessWidget {
         Get.isRegistered<TransaksiSampahController>()
             ? Get.find<TransaksiSampahController>()
             : Get.put(TransaksiSampahController());
-
+            
     return Scaffold(
       appBar: const CustomAppBar(),
       backgroundColor: const Color(0xFFFAF8FF),

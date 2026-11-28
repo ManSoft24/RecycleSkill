@@ -19,16 +19,17 @@ class ProfileCtr extends GetxController {
   int get nextLevel => currentLevel.value + 1;
   String get currentLevelText => 'Eco Hero Tingkat ${currentLevel.value}';
 
-  double get co2Reduction => double.parse((ecoPoints.value / 24.3).toStringAsFixed(1));
+  double get co2Reduction =>
+      double.parse((ecoPoints.value / 24.3).toStringAsFixed(1));
 
   String get formattedBalance => wallet.formatRupiah(balance.value);
 
-  void addPoints(int points) {
+  void addPoints({required int points}) {
     currentPoints.value += points;
     if (currentPoints.value >= maxPoints.value) {
       levelUp();
     }
-  }
+  } 
 
   void levelUp() {
     currentPoints.value -= maxPoints.value;
@@ -54,4 +55,10 @@ class ProfileCtr extends GetxController {
   void onRedeemTap() {
     Get.toNamed(Routes.tukar_hadiah);
   }
+}
+
+ProfileCtr getOrPutLevelController() {
+  return Get.isRegistered<ProfileCtr>()
+      ? Get.find<ProfileCtr>()
+      : Get.put(ProfileCtr(), permanent: true);
 }

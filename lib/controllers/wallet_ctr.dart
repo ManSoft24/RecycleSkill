@@ -570,8 +570,8 @@ class WalletController extends GetxController {
   }
 }
 
-WalletController getOrPutWalletController() {
-  return Get.isRegistered<WalletController>()
-      ? Get.find<WalletController>()
-      : Get.put(WalletController(), permanent: true);
-}
+  WalletController getOrPutWalletController() {
+    return Get.isRegistered<WalletController>()
+        ? Get.find<WalletController>()
+        : Get.put(WalletController(), permanent: true);
+  }
